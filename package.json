@@ -1,0 +1,53 @@
+{
+  "name": "tinkerbean",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:ui": "playwright test",
+    "mobile:catalog": "python scripts/export_mobile_catalog.py",
+    "mobile:dev": "vite --config vite.mobile.config.ts",
+    "mobile:preview": "vite preview --config vite.mobile.config.ts",
+    "build:mobile": "npm run mobile:catalog && tsc -b && vite build --config vite.mobile.config.ts",
+    "test:mobile": "node --experimental-strip-types --test tests/mobile/*.test.ts",
+    "test:mobile-ui": "playwright test --config playwright.mobile.config.ts",
+    "android:sync": "cap sync android",
+    "android:build": "npm run build:mobile && npm run android:sync && python scripts/build_android.py",
+    "android:emulator:setup": "python scripts/setup_android_emulator.py",
+    "android:run": "python scripts/run_android_emulator.py",
+    "android:stop": "python scripts/run_android_emulator.py --stop",
+    "android:dev": "python scripts/run_android_emulator.py --build",
+    "test:android-apk": "node scripts/test_android_apk.mjs",
+    "test:android-appearance": "node scripts/test_android_appearance.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3",
+    "@monaco-editor/react": "^4.7.0",
+    "lucide-react": "^0.468.0",
+    "monaco-editor": "^0.52.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
+    "@playwright/test": "^1.51.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0"
+  }
+}

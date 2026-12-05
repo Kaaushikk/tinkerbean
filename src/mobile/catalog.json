@@ -1,0 +1,747 @@
+{
+  "version": 1,
+  "paths": [
+    {
+      "id": "coding",
+      "name": "Coding",
+      "question": "How do I make something work?",
+      "icon": "code",
+      "color": "sage",
+      "description": "Write Python, untangle problems, and build useful little things.",
+      "chapters": [
+        {
+          "id": "python",
+          "name": "The Python Patch",
+          "description": "Your first ten steps, ending with a pocket garden.",
+          "topics": [
+            "Python foundations",
+            "Debugging",
+            "First project"
+          ]
+        },
+        {
+          "id": "coding-practice",
+          "name": "The Thinking Grove",
+          "description": "Break down problems, test your ideas, and use Git.",
+          "topics": [
+            "Problem-solving",
+            "Testing",
+            "Git"
+          ]
+        },
+        {
+          "id": "algorithms",
+          "name": "The Puzzle Woods",
+          "description": "Choose data structures and reason about algorithms.",
+          "topics": [
+            "Data structures",
+            "Algorithms",
+            "Complexity"
+          ]
+        },
+        {
+          "id": "building-apps",
+          "name": "The Maker’s Workshop",
+          "description": "Build a small API-backed application with persistent data.",
+          "topics": [
+            "APIs",
+            "SQL",
+            "Projects"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "Computer Systems",
+      "question": "What happens underneath my code?",
+      "icon": "cpu",
+      "color": "gold",
+      "description": "Get to know the computer, then explore operating systems and networks.",
+      "chapters": [
+        {
+          "id": "computer-foundations",
+          "name": "Inside the Computer",
+          "description": "Meet the CPU, RAM, storage, and running processes.",
+          "topics": [
+            "CPU & memory",
+            "Storage",
+            "Processes"
+          ]
+        },
+        {
+          "id": "linux-os",
+          "name": "At Home in the OS",
+          "description": "Use a terminal and understand files, permissions, and processes.",
+          "topics": [
+            "Linux",
+            "Files",
+            "Operating systems"
+          ]
+        },
+        {
+          "id": "memory-concurrency",
+          "name": "Working Together",
+          "description": "Explore memory, scheduling, threads, and coordination.",
+          "topics": [
+            "Memory",
+            "Scheduling",
+            "Concurrency"
+          ]
+        },
+        {
+          "id": "networks-data",
+          "name": "Connected Computers",
+          "description": "Follow network requests and learn how databases store and retrieve data.",
+          "topics": [
+            "Networking",
+            "HTTP",
+            "Databases"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "System Design",
+      "question": "How do the parts work well together?",
+      "icon": "network",
+      "color": "blue",
+      "description": "Start with a user’s need. Give each part a job. Grow the design with evidence.",
+      "chapters": [
+        {
+          "id": "design-foundations",
+          "name": "Designing Something Small",
+          "description": "Plan a habit tracker: requirements, responsibilities, and trade-offs.",
+          "topics": [
+            "Requirements",
+            "App diagrams",
+            "Reasoning"
+          ]
+        },
+        {
+          "id": "design-data",
+          "name": "A Place for Every Record",
+          "description": "Design APIs and data models for applications you understand.",
+          "topics": [
+            "API design",
+            "Data modeling",
+            "Security"
+          ]
+        },
+        {
+          "id": "reliability",
+          "name": "When Things Get Busy",
+          "description": "Explore caching, queues, failure recovery, and measurement.",
+          "topics": [
+            "Caching",
+            "Queues",
+            "Reliability"
+          ]
+        },
+        {
+          "id": "distributed",
+          "name": "Across Many Computers",
+          "description": "Reason about replication, consistency, and distributed trade-offs.",
+          "topics": [
+            "Scaling",
+            "Replication",
+            "Consistency"
+          ]
+        }
+      ]
+    }
+  ],
+  "specialization": {
+    "id": "ai",
+    "name": "AI / ML",
+    "description": "Your specialization: from working with data to building and evaluating intelligent applications.",
+    "status": "planned",
+    "readiness": [
+      {
+        "label": "Python foundations & a working project",
+        "met": false,
+        "path": "coding"
+      },
+      {
+        "label": "Data handling & SQL",
+        "met": false,
+        "path": "coding"
+      },
+      {
+        "label": "Probability, statistics & linear algebra foundations",
+        "met": false,
+        "path": null
+      }
+    ],
+    "chapters": [
+      {
+        "name": "Data & Maths for ML",
+        "topics": "NumPy, pandas, SQL, probability, statistics, linear algebra, calculus essentials"
+      },
+      {
+        "name": "Machine Learning",
+        "topics": "scikit-learn, baselines, evaluation, leakage, end-to-end projects"
+      },
+      {
+        "name": "Deep Learning",
+        "topics": "PyTorch, neural networks, embeddings, attention"
+      },
+      {
+        "name": "AI Engineering",
+        "topics": "LLMs, RAG, evaluation, serving, deployment, portfolio"
+      }
+    ],
+    "note": "You won’t need to finish every Computer Systems or System Design chapter before starting AI/ML. Its own prerequisites guide readiness."
+  },
+  "lessons": [
+    {
+      "id": "hello",
+      "title": "A little hello",
+      "subtitle": "Your very first Python program",
+      "concept": "Printing",
+      "explanation": "A program is a set of instructions for a computer. In Python, print() is how you ask the computer to show a message. Put your message inside quotation marks, and put those inside the parentheses. The quotation marks tell Python these words are text.",
+      "example": "print(\"Hello, garden!\")",
+      "prediction": "What will this program show?",
+      "options": [
+        "Hello, garden!",
+        "print(\"Hello, garden!\")",
+        "Nothing yet"
+      ],
+      "task": "Say hello to your new companion. Write a program that prints exactly: Hello, Bean!",
+      "starter": "# Your first little program goes here\n",
+      "hints": [
+        "You can use print() to show a message.",
+        "Your message needs quotation marks inside the parentheses.",
+        "Start with print(\"...\") and replace the dots with Hello, Bean!"
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [],
+      "sample_input": "",
+      "expected_output": "Hello, Bean!",
+      "prediction_answer": 0
+    },
+    {
+      "id": "variables",
+      "title": "A place for things",
+      "subtitle": "Give a value a name",
+      "concept": "Variables",
+      "explanation": "A variable gives a name to a value so you can use it later. The equals sign stores the value on its right under the name on its left. When you print a variable, leave its name outside quotation marks: Python will look up the value for you.",
+      "example": "plant = \"sunflower\"\nprint(plant)",
+      "prediction": "What will this program show?",
+      "options": [
+        "plant",
+        "sunflower",
+        "A blank line"
+      ],
+      "task": "Create a variable named friend with the text Bean. Then print friend.",
+      "starter": "# Give your friend a name\n",
+      "hints": [
+        "Store text with name = \"text\".",
+        "The variable should be called friend.",
+        "After the assignment, use print(friend)."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "hello"
+      ],
+      "sample_input": "",
+      "expected_output": "Bean",
+      "prediction_answer": 1
+    },
+    {
+      "id": "numbers",
+      "title": "Counting seedlings",
+      "subtitle": "Let Python do the arithmetic",
+      "concept": "Numbers & arithmetic",
+      "explanation": "Python can work with numbers as well as text. Numbers do not need quotation marks. Use + to add, - to subtract, and * to multiply. You can store the result in a variable and print it.",
+      "example": "pots = 3\nseeds_per_pot = 2\nprint(pots * seeds_per_pot)",
+      "prediction": "How many seeds will Python print?",
+      "options": [
+        "32",
+        "5",
+        "6"
+      ],
+      "task": "You have 4 pots with 3 seeds each. Use variables and multiplication to print the total. You can print just the number or add the label \"seeds =\".",
+      "starter": "# How many seeds altogether?\n",
+      "hints": [
+        "Multiply the number of pots by the seeds per pot.",
+        "Python uses * for multiplication.",
+        "You can store the result in a variable called seeds and print it, or print the product directly."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "variables"
+      ],
+      "sample_input": "",
+      "expected_output": "12",
+      "prediction_answer": 2
+    },
+    {
+      "id": "strings",
+      "title": "Words that belong together",
+      "subtitle": "Join two pieces of text",
+      "concept": "Strings",
+      "explanation": "Programmers call a piece of text a string. The + sign joins two strings together. Python does not add spaces for you: include a space inside your text wherever you need one.",
+      "example": "name = \"Fern\"\nprint(\"Hello, \" + name)",
+      "prediction": "What does the program show?",
+      "options": [
+        "Hello,Fern",
+        "Hello, Fern",
+        "Hello, name"
+      ],
+      "task": "Store Bean in a variable called name. Join \"Good morning, \" with name and print the result: Good morning, Bean",
+      "starter": "# A warm greeting\n",
+      "hints": [
+        "Use quotation marks for text, but not around a variable name.",
+        "Use + to join the greeting and name.",
+        "Remember the space after the comma in \"Good morning, \"."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "numbers"
+      ],
+      "sample_input": "",
+      "expected_output": "Good morning, Bean",
+      "prediction_answer": 1
+    },
+    {
+      "id": "input",
+      "title": "What’s your name?",
+      "subtitle": "Let someone talk to your program",
+      "concept": "User input",
+      "explanation": "input() waits for someone to type a line of text, then gives that text back to your program. Store it in a variable to use it later. Here our exercise console supplies the input for you. Use input() without a prompt so your output contains just the greeting.",
+      "example": "name = input()\nprint(\"Hi, \" + name)",
+      "prediction": "If someone types Ada, what is printed?",
+      "options": [
+        "Hi, Ada",
+        "Hi, name",
+        "Ada"
+      ],
+      "task": "Read a name with input(), then print Hello, followed by a space and that name. It should work for any name.",
+      "starter": "# Read a name, then greet them\n",
+      "hints": [
+        "Store the result of input() in a variable.",
+        "Join \"Hello, \" to the name.",
+        "Try it with Ada first, but don't put Ada directly in your program."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "strings"
+      ],
+      "sample_input": "Ada\n",
+      "expected_output": "Hello, Ada",
+      "prediction_answer": 0
+    },
+    {
+      "id": "choices",
+      "title": "A fork in the path",
+      "subtitle": "Make a choice with if and else",
+      "concept": "Conditionals",
+      "explanation": "An if statement runs some code only when a condition is true. == asks whether two values are equal. A colon starts the block, and four spaces at the beginning of the next line show which instructions belong to it. else handles the other case.",
+      "example": "weather = \"rain\"\nif weather == \"rain\":\n    print(\"Take an umbrella\")\nelse:\n    print(\"Enjoy the sunshine\")",
+      "prediction": "Which message appears?",
+      "options": [
+        "Enjoy the sunshine",
+        "Both messages",
+        "Take an umbrella"
+      ],
+      "task": "Read the weather with input(). If it is exactly rain, print Watered! Otherwise, print Time to water!",
+      "starter": "# Is the garden getting rain?\n",
+      "hints": [
+        "Compare the input with \"rain\" using ==.",
+        "Use if and else, with a colon after each condition or else.",
+        "Indent the print inside each block by four spaces."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "input"
+      ],
+      "sample_input": "rain\n",
+      "expected_output": "Watered!",
+      "prediction_answer": 2
+    },
+    {
+      "id": "loops",
+      "title": "A little repetition",
+      "subtitle": "Repeat an instruction with a loop",
+      "concept": "Loops",
+      "explanation": "A for loop repeats its indented instructions. range(3) gives the numbers 0, 1, and 2: the ending number is not included. You can use a loop to repeat the same message or do something different with each number.",
+      "example": "for number in range(3):\n    print(\"Grow!\")",
+      "prediction": "How many times is Grow! printed?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "task": "Use a for loop to print Grow, Bean! on three separate lines.",
+      "starter": "# A little encouragement, three times\n",
+      "hints": [
+        "A for loop can repeat your print instruction.",
+        "Use range(3) to repeat three times.",
+        "The print instruction belongs on an indented line after the for line."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "choices"
+      ],
+      "sample_input": "",
+      "expected_output": "Grow, Bean!\nGrow, Bean!\nGrow, Bean!",
+      "prediction_answer": 1
+    },
+    {
+      "id": "lists",
+      "title": "A basket of ideas",
+      "subtitle": "Keep several values together",
+      "concept": "Lists",
+      "explanation": "A list holds several values in order. Put them inside square brackets, separated by commas. Python counts list positions starting at zero: basket[0] is the first item, and basket[1] is the second. You can loop through a list to use each item.",
+      "example": "basket = [\"apple\", \"pear\", \"plum\"]\nprint(basket[1])",
+      "prediction": "Which fruit appears?",
+      "options": [
+        "apple",
+        "pear",
+        "plum"
+      ],
+      "task": "Make a list containing basil, mint, and thyme in that order. Use a for loop to print each herb on its own line.",
+      "starter": "# Three herbs for the kitchen\n",
+      "hints": [
+        "A list looks like [\"first\", \"second\"].",
+        "Store the list in a variable, then loop over that variable.",
+        "Print the current herb inside the loop."
+      ],
+      "xp": 25,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "loops"
+      ],
+      "sample_input": "",
+      "expected_output": "basil\nmint\nthyme",
+      "prediction_answer": 1
+    },
+    {
+      "id": "functions",
+      "title": "A recipe to keep",
+      "subtitle": "Reuse your own instructions",
+      "concept": "Functions",
+      "explanation": "A function groups instructions under a name. Define one with def, then call it by writing its name followed by parentheses. A parameter is a name for a value you pass in. The function's indented lines use that value.",
+      "example": "def greet(name):\n    print(\"Hi, \" + name)\n\ngreet(\"Fern\")",
+      "prediction": "What happens when greet is called?",
+      "options": [
+        "It prints Hi, Fern",
+        "It prints name",
+        "It defines a variable called Hi"
+      ],
+      "task": "Define a function called greet with a name parameter. It should print Hello, followed by a space and the name. Read a name with input() and call greet with it.",
+      "starter": "# Your very own greeting recipe\n",
+      "hints": [
+        "Start your function with def greet(name):",
+        "Inside the function, print \"Hello, \" joined with name.",
+        "Outside the function, call it with the text returned by input()."
+      ],
+      "xp": 35,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "lists"
+      ],
+      "sample_input": "Ada\n",
+      "expected_output": "Hello, Ada",
+      "prediction_answer": 0
+    },
+    {
+      "id": "garden",
+      "title": "Your pocket garden",
+      "subtitle": "Build your first tiny project",
+      "concept": "First project",
+      "explanation": "Let’s put your skills together. Programs become useful when they accept different input and choose an appropriate response. You already know how to read text, compare it, and print a message. A small working program is a real beginning.",
+      "example": "plant = input()\nprint(\"Today we’re growing \" + plant)",
+      "prediction": "Which skill lets a program respond to different people?",
+      "options": [
+        "Always printing the same answer",
+        "Reading input and making choices",
+        "Adding more quotation marks"
+      ],
+      "task": "Build a plant-care helper. Read a plant name, then read the weather on a second line. For rain, print \"Your PLANT is watered!\" For anything else, print \"Time to water your PLANT!\" Replace PLANT with the name entered.",
+      "starter": "# Your pocket garden starts here\n",
+      "hints": [
+        "Call input() twice: once for the plant, once for the weather.",
+        "Use if weather == \"rain\": to choose the message.",
+        "Join the plant name between the two parts of each message. Test with basil and rain."
+      ],
+      "xp": 60,
+      "minutes": 5,
+      "world": "python",
+      "kind": "code",
+      "path": "coding",
+      "chapter": "python",
+      "chapter_name": "The Python Patch",
+      "prerequisites": [
+        "functions"
+      ],
+      "sample_input": "basil\nrain\n",
+      "expected_output": "Your basil is watered!",
+      "prediction_answer": 1
+    },
+    {
+      "id": "computer-parts",
+      "title": "Meet your computer",
+      "subtitle": "Three parts, three different jobs",
+      "concept": "CPU, memory & storage",
+      "explanation": "A computer has parts with different jobs. The CPU follows instructions and performs calculations. RAM is temporary working memory for programs that are running; its contents are lost when power is turned off. Storage, such as an SSD, keeps saved files when the computer is off. An app can keep a working copy in RAM and save a lasting copy to storage.",
+      "example": "A recipe on a shelf → storage\nThe recipe open on the counter → RAM\nThe cook following the recipe → CPU",
+      "prediction": "You turn off your computer. Where should a saved photo still be?",
+      "options": [
+        "Only in RAM",
+        "On storage, such as an SSD",
+        "Inside the CPU"
+      ],
+      "task": "Match each job to the part best suited for it. Think about what needs to last and what needs to happen right now.",
+      "starter": "",
+      "sample_input": "",
+      "expected_output": "",
+      "kind": "activity",
+      "path": "systems",
+      "chapter": "computer-foundations",
+      "chapter_name": "Inside the Computer",
+      "prerequisites": [],
+      "xp": 20,
+      "minutes": 5,
+      "world": "computer-foundations",
+      "activity": {
+        "rows": [
+          "Keep a saved photo after power is turned off",
+          "Hold a program’s temporary working values",
+          "Carry out an addition instruction"
+        ],
+        "choices": [
+          "CPU",
+          "RAM",
+          "Storage"
+        ],
+        "solution": [
+          2,
+          1,
+          0
+        ],
+        "feedback": "Storage keeps saved files, RAM holds working values while powered, and the CPU executes instructions. A real program usually uses all three.",
+        "reflection": false
+      },
+      "hints": [
+        "Ask whether the information must survive the computer turning off.",
+        "RAM is a workspace. The CPU does the calculating."
+      ],
+      "prediction_answer": 1
+    },
+    {
+      "id": "program-process",
+      "title": "A program wakes up",
+      "subtitle": "From a saved file to a running process",
+      "concept": "Programs & processes",
+      "explanation": "A program is a set of instructions. A process is a running instance of a program, with its own operating-system-managed resources. The operating system (OS) coordinates processes, memory, and devices. For this simplified example, opening an app creates a process, the OS makes code and working memory available, and the CPU executes its instructions. Real computers can load more code as needed.",
+      "example": "Saved app = instructions ready to use\nRunning process = those instructions in action\nTwo running instances can use the same saved program",
+      "prediction": "You open two independent instances of the same app. What can exist?",
+      "options": [
+        "One saved program and two processes",
+        "Two CPUs must be installed",
+        "The saved program disappears"
+      ],
+      "task": "Put this simplified app launch in order. Choose the first, second, third, and fourth step.",
+      "starter": "",
+      "sample_input": "",
+      "expected_output": "",
+      "kind": "activity",
+      "path": "systems",
+      "chapter": "computer-foundations",
+      "chapter_name": "Inside the Computer",
+      "prerequisites": [
+        "computer-parts"
+      ],
+      "xp": 20,
+      "minutes": 5,
+      "world": "computer-foundations",
+      "activity": {
+        "rows": [
+          "First step",
+          "Second step",
+          "Third step",
+          "Fourth step"
+        ],
+        "choices": [
+          "The CPU executes the app’s instructions",
+          "You ask the OS to open the saved app",
+          "The OS creates a process",
+          "The OS makes code and working memory available"
+        ],
+        "solution": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "feedback": "You request a launch, the OS creates the process and prepares its memory, then the CPU executes instructions. The OS continues coordinating it with other processes.",
+        "reflection": false
+      },
+      "hints": [
+        "Start with the action you take before any new process exists.",
+        "The CPU needs an active process and available memory before it can do this work."
+      ],
+      "prediction_answer": 0
+    },
+    {
+      "id": "design-needs",
+      "title": "Start with the need",
+      "subtitle": "Decide what a tiny app must do",
+      "concept": "Requirements & trade-offs",
+      "explanation": "System design starts with what people need. A functional requirement describes a behavior: for example, marking a habit complete. A quality requirement describes how well the system behaves: for example, showing a response within a target time. A constraint limits our choices, such as using one existing computer. Specific requirements help us judge a design instead of adding tools without a reason.",
+      "example": "Project: a personal habit tracker\nBehavior: record a completed habit\nQuality: keep saved habits across restarts\nConstraint: run on one existing laptop",
+      "prediction": "Which is a useful first question when designing the tracker?",
+      "options": [
+        "How many servers can we add?",
+        "Which database has the nicest logo?",
+        "What must the tracker do for its user?"
+      ],
+      "task": "Sort these three statements, then write a short explanation of why saving matters for this tracker. Your explanation is saved for reflection; it is not automatically judged for correctness.",
+      "starter": "",
+      "sample_input": "",
+      "expected_output": "",
+      "kind": "activity",
+      "path": "design",
+      "chapter": "design-foundations",
+      "chapter_name": "Designing Something Small",
+      "prerequisites": [
+        "hello",
+        "computer-parts"
+      ],
+      "xp": 20,
+      "minutes": 5,
+      "world": "design-foundations",
+      "activity": {
+        "rows": [
+          "Mark today’s walk as complete",
+          "Keep saved entries after the app restarts",
+          "Run on the laptop the learner already owns"
+        ],
+        "choices": [
+          "Functional requirement",
+          "Quality requirement",
+          "Constraint"
+        ],
+        "solution": [
+          0,
+          1,
+          2
+        ],
+        "feedback": "Recording completion is a behavior. Preserving saved entries describes a reliability property. The existing laptop is a constraint. Compare your own explanation with those distinctions.",
+        "reflection": true
+      },
+      "hints": [
+        "Separate what the user can do from how reliably it should work.",
+        "A constraint limits the resources or choices available."
+      ],
+      "prediction_answer": 2
+    },
+    {
+      "id": "design-roles",
+      "title": "Give each part a job",
+      "subtitle": "Sketch a small application",
+      "concept": "Interface, API & database",
+      "explanation": "A small web app can have three useful roles. The interface shows information and accepts clicks. An API is a set of agreed requests between programs; backend code handling those requests checks data and applies rules. A database stores structured records. These roles can all run on one computer. Splitting responsibilities does not require a separate machine for each part.",
+      "example": "Interface → backend API → database\nShow and collect → check and coordinate → store records\nA result travels back to the interface",
+      "prediction": "Does giving these parts separate jobs require three computers?",
+      "options": [
+        "Yes, always",
+        "No, the parts can share one computer",
+        "Only if Python is used"
+      ],
+      "task": "Assign responsibilities for your habit tracker. Then explain why the interface alone should not be the only place checking a submitted date. Use the reference explanation to review your thinking.",
+      "starter": "",
+      "sample_input": "",
+      "expected_output": "",
+      "kind": "activity",
+      "path": "design",
+      "chapter": "design-foundations",
+      "chapter_name": "Designing Something Small",
+      "prerequisites": [
+        "design-needs"
+      ],
+      "xp": 20,
+      "minutes": 5,
+      "world": "design-foundations",
+      "activity": {
+        "rows": [
+          "Show a button to mark a habit complete",
+          "Check a submitted date before accepting a record",
+          "Store the accepted habit-completion record"
+        ],
+        "choices": [
+          "Interface",
+          "Backend API",
+          "Database"
+        ],
+        "solution": [
+          0,
+          1,
+          2
+        ],
+        "feedback": "The interface offers controls, backend logic validates requests, and the database stores records. Interface checks help users, but backend validation is needed because requests can arrive without using that interface. Database constraints can provide another layer of protection.",
+        "reflection": true
+      },
+      "hints": [
+        "Ask which part interacts directly with the person, which checks the request, and which stores it.",
+        "A request can be sent by another program as well as by your interface."
+      ],
+      "prediction_answer": 1
+    }
+  ]
+}

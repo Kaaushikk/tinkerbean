@@ -1,0 +1,30 @@
+import {test, expect} from '@playwright/test';
+
+test('website theme persists, follows device changes, and includes the Python editor', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'light'});
+  await page.goto('/?settings');
+  await page.getByRole('button', {name: 'Dark', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', {name: 'Dark', exact: true})).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', {name: 'Follow device', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({colorScheme: 'dark'});
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', {name: 'Light', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({colorScheme: 'light'});
+  await page.getByRole('button', {name: 'Dark', exact: true}).click();
+  await page.getByRole('button', {name: 'Today', exact: true}).click();
+  await page.screenshot({path: '.local/screenshots/website-dark.png', fullPage: true});
+  await page.getByRole('button', {name: 'Study paths', exact: true}).click();
+  await page.getByRole('button', {name: /A little hello/}).click();
+  await page.getByRole('button', {name: 'Let’s try a prediction'}).click();
+  await page.getByRole('button', {name: 'A Hello, garden!'}).click();
+  await page.getByRole('button', {name: 'Check my prediction'}).click();
+  await page.getByRole('button', {name: 'Make it yourself'}).click();
+  await expect(page.getByRole('textbox', {name: 'Python code editor'})).toBeVisible();
+  await expect(page.locator('.monaco-editor').first()).toHaveCSS('background-color', 'rgb(32, 42, 35)');
+  await page.screenshot({path: '.local/screenshots/website-dark-editor.png', fullPage: true});
+});

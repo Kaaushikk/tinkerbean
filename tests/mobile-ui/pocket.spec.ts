@@ -1,0 +1,102 @@
+import {test, expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import {freshProgress, answerPrediction, answerActivity} from '../../src/mobile/learning';
+import {catalog} from '../../src/mobile/catalog';
+
+const key = 'CapacitorStorage.tinkerbean.pocket.progress.v1';
+test('offline prediction, native-storage fallback persistence, and backup restore', async ({page, context}) => {
+  const calls: string[] = [];
+  page.on('request', request => calls.push(request.url()));
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.getByRole('heading', {name: 'A little hello'})).toBeVisible();
+  await page.screenshot({path: '.local/screenshots/pocket-today.png', fullPage: true});
+  await context.setOffline(true);
+  await page.getByRole('button', {name: 'Start a little lesson'}).click();
+  await page.getByRole('button', {name: 'Try a prediction'}).click();
+  await page.getByRole('button', {name: 'A Hello, garden!'}).click();
+  await page.getByRole('button', {name: 'Check prediction'}).click();
+  await expect(page.getByRole('status')).toContainText('+5 practice XP');
+  await page.getByRole('button', {name: 'Write Python'}).click();
+  await page.getByRole('textbox', {name: 'Python editor'}).fill('print("Hello, Bean!")');
+  await expect(page.getByRole('button', {name: 'Check my program'})).toBeDisabled();
+  await page.getByRole('button', {name: 'Close lesson'}).click();
+  await expect(page.locator('.p-mini-stats')).toContainText('5');
+  await context.setOffline(false); // Browser preview needs its static server; native APK bundles these files.
+  await page.reload();
+  await expect(page.locator('.p-mini-stats')).toContainText('5');
+  await page.getByRole('button', {name: 'Paths', exact: true}).click();
+  await page.getByRole('button', {name: /Coding/}).first().click();
+  await page.getByRole('button', {name: /A little hello/}).click();
+  await page.getByRole('button', {name: 'Continue to editor'}).click();
+  await expect(page.getByRole('textbox', {name: 'Python editor'})).toHaveValue('print("Hello, Bean!")');
+  await page.getByRole('button', {name: 'Close lesson'}).click();
+  await page.getByRole('button', {name: 'Settings', exact: true}).click();
+  await page.getByLabel('What should we call you?').fill('Mina');
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', {name: 'Export pocket progress'}).click();
+  const download = await downloadPromise;
+  const backup = JSON.parse(readFileSync((await download.path())!, 'utf8'));
+  expect(backup.progress.name).toBe('Mina');
+  expect(backup.progress.records.hello.prediction.answer).toBe(0);
+  await page.getByLabel('Choose a pocket progress backup').setInputFiles({name:'wrong.json',mimeType:'application/json',buffer:Buffer.from('{"format":"desktop"}')});
+  await expect(page.getByRole('alert')).toContainText('Choose a Tinkerbean pocket backup');
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!).name, key)).toBe('Mina');
+  backup.progress.name = 'Restored friend';
+  await page.getByLabel('Choose a pocket progress backup').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+  await expect(page.getByRole('dialog')).toContainText('Restored friend');
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!).name, key)).toBe('Mina');
+  await page.getByRole('button', {name:'Restore this backup',exact:true}).click();
+  await expect(page.getByLabel('What should we call you?')).toHaveValue('Restored friend');
+  expect(calls.filter(url => !url.startsWith(new URL(page.url()).origin + '/') || url.includes('/api/'))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('systems activity, unfinished draft persistence, and design prerequisite gating', async ({page, context}) => {
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Paths',exact:true}).click();
+  await page.getByRole('button', {name: /0\/2 activities practiced System Design/}).click();
+  await expect(page.getByRole('button', {name: /Start with the need Learn/})).toBeDisabled();
+  await page.getByRole('button', {name: 'All paths',exact:true}).click();
+  await page.getByRole('button', {name: /0\/2 activities practiced Computer Systems/}).click();
+  await page.getByRole('button', {name: /Meet your computer Learn/}).click();
+  await context.setOffline(true);
+  await page.getByRole('button', {name: 'Try a prediction'}).click();
+  await page.getByRole('button', {name: 'B On storage, such as an SSD'}).click();
+  await page.getByRole('button', {name: 'Check prediction'}).click();
+  await page.getByRole('button', {name: 'Try the activity'}).click();
+  await page.locator('.p-matches select').nth(0).selectOption('2');
+  await page.getByRole('button', {name: 'Close lesson'}).click();
+  await page.getByRole('button', {name: /Meet your computer Learn/}).click();
+  await page.getByRole('button', {name: 'Try a prediction'}).click();
+  await page.getByRole('button', {name: 'Check prediction'}).click();
+  await page.getByRole('button', {name: 'Try the activity'}).click();
+  await expect(page.locator('.p-matches select').nth(0)).toHaveValue('2');
+  await page.locator('.p-matches select').nth(1).selectOption('1');
+  await page.locator('.p-matches select').nth(2).selectOption('0');
+  await page.getByRole('button', {name: 'Check my activity'}).click();
+  await expect(page.getByRole('status')).toContainText('The pieces fit');
+  await page.screenshot({path: '.local/screenshots/pocket-activity.png',fullPage:true});
+  await context.setOffline(false);
+  await page.reload();
+  await page.getByRole('button', {name:'Wins',exact:true}).click();
+  await expect(page.locator('.p-win-grid')).toContainText('1activities completed');
+});
+
+test('small phone, landscape, large text, and Android safe area keep controls reachable', async ({page}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', {name: 'A little hello'})).toBeVisible();
+  for (const viewport of [{width:320,height:640},{width:844,height:390},{width:390,height:844}]) {
+    await page.setViewportSize(viewport);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole('button', {name: 'Settings',exact:true}).click();
+    await expect(page.getByRole('button', {name: 'Export pocket progress'})).toBeEnabled();
+    await page.getByRole('button', {name: 'Today',exact:true}).click();
+  }
+  await page.evaluate(() => {document.documentElement.style.setProperty('--safe-area-inset-top','32px');document.documentElement.style.setProperty('--safe-area-inset-bottom','24px');document.body.style.zoom='1.3';});
+  await expect.poll(() => page.locator('.p-topbar').evaluate(el => parseFloat(getComputedStyle(el).paddingTop))).toBe(52);
+  await page.getByRole('button', {name:'Paths',exact:true}).click();
+  await expect(page.getByRole('heading', {name:'Find your way.'})).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

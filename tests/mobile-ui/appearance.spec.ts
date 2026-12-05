@@ -1,0 +1,30 @@
+import {test, expect} from '@playwright/test';
+
+test('phone theme persists, follows device changes, and stays dark throughout offline practice', async ({page, context}) => {
+  await page.emulateMedia({colorScheme: 'light'});
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Settings', exact: true}).click();
+  await page.getByRole('button', {name: 'Dark', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.p-setting-card').first()).toHaveCSS('background-color', 'rgb(32, 42, 35)');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.screenshot({path: '.local/screenshots/phone-dark.png', fullPage: true});
+  await page.getByRole('button', {name: 'Settings', exact: true}).click();
+  await page.getByRole('button', {name: 'Follow device', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({colorScheme: 'dark'});
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', {name: 'Light', exact: true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', {name: 'Dark', exact: true}).click();
+  await page.getByRole('button', {name: 'Today', exact: true}).click();
+  await context.setOffline(true);
+  await page.getByRole('button', {name: 'Start a little lesson'}).click();
+  await expect(page.locator('.pocket-lesson')).toHaveCSS('background-color', 'rgb(23, 30, 25)');
+  await page.getByRole('button', {name: 'Try a prediction'}).click();
+  await page.getByRole('button', {name: 'A Hello, garden!'}).click();
+  await page.getByRole('button', {name: 'Check prediction'}).click();
+  await expect(page.getByRole('status')).toContainText('+5 practice XP');
+  await page.screenshot({path: '.local/screenshots/phone-dark-lesson.png', fullPage: true});
+});

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="240" android:viewportHeight="240">
+    <path android:fillColor="#FAF9F5" android:pathData="M0,0h240v240h-240z"/>
+    <group android:scaleX="0.8" android:scaleY="0.8" android:translateX="24" android:translateY="25">
+        <path android:strokeColor="#865F42" android:strokeWidth="13" android:strokeLineCap="round" android:pathData="M93,195l-9,17M146,196l10,17"/>
+        <path android:strokeColor="#AC7851" android:strokeWidth="13" android:strokeLineCap="round" android:pathData="M85,172Q57,188 52,165M172,137Q206,133 201,100"/>
+        <path android:fillColor="#DCAD78" android:strokeColor="#AB7A50" android:strokeWidth="3" android:pathData="M130,58C99,41 59,66 61,115C62,139 49,150 63,177C82,217 151,219 175,183C196,151 175,136 170,119C165,98 167,80 150,74C140,70 141,63 130,58Z"/>
+        <path android:strokeColor="#F0CD9C" android:strokeWidth="7" android:strokeLineCap="round" android:pathData="M89,75q-26,14 -20,43"/>
+        <path android:strokeColor="#59714B" android:strokeWidth="6" android:strokeLineCap="round" android:pathData="M125,65Q114,37 125,22"/>
+        <path android:fillColor="#92AF76" android:strokeColor="#59714B" android:strokeWidth="2.5" android:pathData="M123,45Q91,44 94,21Q119,18 123,45Z"/>
+        <path android:fillColor="#6E925E" android:strokeColor="#59714B" android:strokeWidth="2.5" android:pathData="M125,34Q132,8 153,15Q154,37 125,39Z"/>
+        <path android:fillColor="#4C4435" android:pathData="M90,125a4,6 0,1 0,8 0a4,6 0,1 0,-8 0M139,125a4,6 0,1 0,8 0a4,6 0,1 0,-8 0"/>
+        <path android:fillColor="#D38E72" android:fillAlpha="0.6" android:pathData="M70,139a10,5 0,1 0,20 0a10,5 0,1 0,-20 0M146,139a10,5 0,1 0,20 0a10,5 0,1 0,-20 0"/>
+        <path android:strokeColor="#654B37" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M109,140q10,10 20,0"/>
+    </group>
+</vector>
