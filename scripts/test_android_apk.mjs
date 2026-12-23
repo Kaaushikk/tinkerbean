@@ -87,6 +87,8 @@ try {
   console.log('PASS: Installed APK cold-starts in airplane mode with emulator Wi-Fi disabled.');
 
   await page.getByRole('button', {name: 'Start a little lesson'}).click();
+  await page.getByRole('button', {name: 'Next visual step'}).click();
+  await expect(page.locator('.visual-frame')).toContainText('Step 2');
   await page.getByRole('button', {name: 'Try a prediction'}).click();
   await page.getByRole('button', {name: 'A Hello, garden!'}).click();
   await page.getByRole('button', {name: 'Check prediction'}).click();
@@ -112,7 +114,7 @@ try {
   console.log('PASS: Installing an APK update preserves native progress.');
 
   await page.getByRole('button', {name: 'Paths', exact: true}).click();
-  await page.getByRole('button', {name: /0\/2 activities practiced Computer Systems/}).click();
+  await page.getByRole('button', {name: /0\/\d+ lessons explored Computer Systems/}).click();
   await page.getByRole('button', {name: /Meet your computer Learn/}).click();
   await page.getByRole('button', {name: 'Try a prediction'}).click();
   await page.getByRole('button', {name: 'B On storage, such as an SSD'}).click();
@@ -123,6 +125,9 @@ try {
   await expect(page.getByRole('status')).toContainText('The pieces fit');
   await screenshot('offline-activity');
   console.log('PASS: Native offline systems activity is checked and saved.');
+  await page.getByRole('button', {name: 'Keep growing'}).click();
+  await expect(page.getByRole('heading', {name: 'A place for things'})).toBeVisible();
+  console.log('PASS: Continue crosses from Systems to Coding automatically.');
   await page.getByRole('button', {name: 'Close lesson'}).click();
   await page.getByRole('button', {name: 'Settings', exact: true}).click();
   const expectedAt = JSON.parse((await preferences('get')).value).records.hello.prediction.at;

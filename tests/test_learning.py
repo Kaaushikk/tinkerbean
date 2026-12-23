@@ -14,7 +14,7 @@ def test_prerequisites_and_private_answers(client):
     state = client.get('/api/state').json()
     assert state['completed'] == state['xp'] == state['streak'] == 0
     assert state['lessons'][0]['unlocked']
-    assert not state['lessons'][1]['unlocked']
+    assert not next(lesson for lesson in state['lessons'] if lesson['id'] == 'variables')['unlocked']
     assert all('tests' not in lesson and 'answer' not in lesson for lesson in state['lessons'])
     assert client.post('/api/lessons/variables/predict', json={'answer': 1}).status_code == 403
     assert client.post('/api/lessons/nope/predict', json={'answer': 0}).status_code == 404

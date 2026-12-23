@@ -83,3 +83,27 @@ def test_phone_activity_unlocks_website_lesson_without_an_extra_submission(clien
     lessons = {lesson['id']: lesson for lesson in client.get('/api/state').json()['lessons']}
     assert lessons['computer-parts']['completed']
     assert lessons['program-process']['unlocked']
+
+
+def test_visual_question_is_available_through_pairing_and_validates_frames(client, monkeypatch):
+    from fastapi.responses import StreamingResponse
+    import json
+
+    async def fake_models():
+        return {'models': [{'id': 'test-model', 'name': 'Test'}]}
+
+    async def fake_tutor(payload):
+        assert 'simple words' in payload.question and 'My doubt: Why variables?' in payload.question
+        async def chunks():
+            yield json.dumps({'delta': json.dumps(['Name → value', 'Read name', 'Use value'])}) + '\n'
+        return StreamingResponse(chunks())
+
+    monkeypatch.setattr('backend.main.models', fake_models)
+    monkeypatch.setattr('backend.main.tutor', fake_tutor)
+    monkeypatch.setattr(sync_listener, 'token', 'test-pairing')
+    payload = {'lesson_id': 'hello', 'question': 'Why variables?'}
+    assert client.post('/api/visual-tutor', json=payload).json()['frames'][0] == 'Name → value'
+    with TestClient(sync_listener.app, client=('127.0.0.1', 50000)) as phone:
+        assert phone.post('/visual-tutor', json=payload).status_code == 401
+        result = phone.post('/visual-tutor', json=payload, headers={'Authorization': 'Bearer test-pairing'})
+        assert result.status_code == 200 and len(result.json()['frames']) == 3

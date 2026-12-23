@@ -94,3 +94,13 @@ test('backup validation preserves drafts and rejects unknown or malformed succes
   assert.throws(() => validateProgress({...p, days: {'__proto__': ['unknown'], bad: ['hello']}}, lessons));
   assert.throws(() => validateProgress({...p, records: {'computer-parts': {draft: {answers: [99]}}}}, lessons));
 });
+
+
+test('the mobile recommendation follows the shared curriculum through every path', () => {
+  let progress = freshProgress();
+  for (const l of lessons) {
+    assert.equal(nextLesson(lessons, progress, true)?.id, l.id);
+    progress = {...progress, completed: {...progress.completed, [l.id]: {at: day.toISOString(), dueAt: new Date(+day+86400000).toISOString(), xp: l.xp}}};
+  }
+  assert.equal(nextLesson(lessons, progress, true), undefined);
+});

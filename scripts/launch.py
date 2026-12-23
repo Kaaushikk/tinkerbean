@@ -81,6 +81,13 @@ def main():
     image = subprocess.run(["docker", "image", "inspect", "python:3.12-alpine"], capture_output=True, creationflags=FLAGS)
     if image.returncode != 0:
         run(["docker", "pull", "python:3.12-alpine"])
+    science_image = subprocess.run(["docker", "image", "inspect", "tinkerbean-science:1"], capture_output=True, creationflags=FLAGS)
+    if science_image.returncode != 0:
+        print("  Preparing NumPy, pandas, scikit-learn and PyTorch for science exercises...", flush=True)
+        try:
+            run(["docker", "build", "-t", "tinkerbean-science:1", "-f", "backend/Dockerfile.science", "backend"], env=env)
+        except subprocess.CalledProcessError:
+            print("  Science packages could not be prepared. Other lessons are available; restart to retry.", flush=True)
     run([python, "-m", "alembic", "upgrade", "head"], env=env)
     log = (LOCAL / "backend.log").open("a", encoding="utf-8")
     backend = subprocess.Popen([str(python), "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8741", "--no-access-log"],

@@ -1,6 +1,6 @@
 # Tinkerbean 🌱
 
-A cozy local learning app for coding, computer systems, and system design, with an AI/ML specialization on the horizon. Make things, make mistakes, keep growing.
+A cozy local learning app for coding, computer systems, and system design, with an integrated AI/ML and data specialization. Make things, make mistakes, keep growing.
 
 ## Open it
 
@@ -16,7 +16,7 @@ To rebuild after editing the interface: `python scripts/launch.py --rebuild` (st
 
 - A responsive, original illustrated learning map with Bean, a little bean companion.
 - Light, Dark, and Follow device appearance options in Settings → Appearance on both the website and Android companion. Choices persist separately on each device. Dark mode includes lessons, paths, settings, tutor surfaces, the Python editor on the website, and native Android system-bar surfaces.
-- Three connected paths: Coding, Computer Systems, and System Design; a separate AI/ML roadmap and readiness checklist.
+- Four connected areas: Coding, Computer Systems, System Design, and AI/ML & Data. Continue Learning follows a single shared, prerequisite-aware sequence across them.
 - A Today page recommending an available lesson, a spaced review when due, and an optional project step. Recommendations use explicit lesson prerequisites, not XP or an arbitrary daily limit.
 - Ten reviewed beginner Python lessons: printing, variables, arithmetic, strings, input, conditionals, loops, lists, functions, and a plant-care mini-project.
 - Two Computer Systems starters covering CPU/RAM/storage and programs/processes, with matching and sequencing activities.
@@ -29,11 +29,19 @@ To rebuild after editing the interface: `python scripts/launch.py --rebuild` (st
 - Documented ChatGPT plan sign-in, OS credential storage, identity verification, token refresh, model discovery, streamed tutor replies, and disconnect/revocation.
 - No API-key billing fallback. ChatGPT plan allowance and any purchased-credit permission are managed in ChatGPT Settings.
 
-There are 14 playable starter lessons across three paths. Later chapters and the AI/ML specialization are explicitly marked Planned. Introductory Computer Systems can be studied alongside Python. Introductory System Design requires the first Python greeting and the first computer-parts lesson. AI/ML has its own Python/data/math prerequisites; it does not require completing every systems/design chapter.
+There are 152 playable lessons (89 coding exercises and 63 matching, case-study, or reflection activities). The original 14 lesson IDs and prerequisites are retained. The current curriculum covers Python, DSA/interview patterns, SQL and data pipelines, operating systems, distributed systems, system design cases, mathematics, ML, deep learning, LLM internals, production AI, and small portfolio exercises. AI/ML and data topics unlock with their own prerequisites. The eight-week plan is a flexible study target, with unlimited practice and reviews.
 
-This is a starter release, not the full beginner-to-ML curriculum. Reviews currently revisit the same exercise; novel transfer assessments and richer OS simulations/design canvases are future work. Desktop progress import and a packaged desktop installer are also future work.
+Lessons include example traces, active predictions, progressive hints, and a shared step-by-step animated visual player. The “My doubt” option requests a generated visual trace through the connected ChatGPT plan on the laptop. It requires internet and account eligibility; built-in visual steps work without ChatGPT. Design reflections are advisory and human-assessed. Reviews revisit the same exercise; larger multi-file projects, full infrastructure labs and independent mock interview grading are future work.
 
 The additive `0002` migration adds a nullable activity-response field while preserving existing Python lesson IDs, attempts, completion dates, XP, drafts, and reviews. Activity evidence is exported alongside code attempts. A migration test upgrades a database containing legacy records and checks they survive unchanged.
+
+## Curriculum sources and study rhythm
+
+The original Tinkerbean exercises use a combined, prerequisite-based roadmap informed by [Striver A2Z](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet), [NeetCode](https://neetcode.io/roadmap), [Coding Interview University](https://github.com/jwasham/coding-interview-university), [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/), [Deep-ML](https://www.deep-ml.com/), [Data Engineering Interview Guide](https://github.com/design-gurus/data-engineering-interview), [System Design Primer](https://github.com/donnemartin/system-design-primer), [Hello Interview](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction), and [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design). Lessons are individually authored for Tinkerbean; these links provide further practice.
+
+Use a daily rhythm of 45–60 minutes of visual explanation and tracing, 60–90 minutes of solving and building, and 15–30 minutes reviewing mistakes. The system does not enforce dates. For interview questions, clarify requirements, trace a small example, identify edge cases, compare naive and improved approaches, write code, analyze complexity, and optimize where appropriate. The next recommended lesson moves between subject areas automatically; individual unlocked lessons remain available through Paths.
+
+The standard Python image runs pure-Python and SQLite exercises. NumPy, pandas, scikit-learn and CPU PyTorch labs request the isolated `tinkerbean-science:1` image, built by the launcher from `backend/Dockerfile.science`. If its dependencies cannot be downloaded, the rest of the course still works. The science sandbox keeps network disabled, read-only filesystems and resource limits.
 
 ## Connect your ChatGPT plan
 
@@ -56,11 +64,11 @@ Documentation consulted:
 
 **Tinkerbean Pocket** is a separate Android app alongside the computer version. The development APK is generated at `downloads/Tinkerbean-Pocket-0.1.0-debug.apk`. Transfer that file to your Android phone and open it to install; Android may ask you to allow installation from the app opening the file. This is a debug-signed sideload build, not a Play Store release.
 
-The app bundles all 14 authored starter lessons. Reading, code-output predictions, systems/design matching activities, hints, next-step suggestions, one-day reviews, daily goals, and phone practice XP work without a running computer or an internet connection. Android stores progress through Capacitor Preferences (SharedPreferences). Backups use Android's share sheet; restore uses a JSON file picker and shows a confirmation before replacing phone progress. Export before uninstalling or changing phones. Automatic Android cloud backup is disabled.
+The app bundles all 152 authored lessons. Reading, code-output predictions, systems/design matching activities, hints, next-step suggestions, one-day reviews, daily goals, and phone practice XP work without a running computer or an internet connection. Android stores progress through Capacitor Preferences (SharedPreferences). Backups use Android's share sheet; restore uses a JSON file picker and shows a confirmation before replacing phone progress. Export before uninstalling or changing phones. Automatic Android cloud backup is disabled.
 
-Phone predictions earn practice credit separately from verified desktop Python exercises. Completing a phone prediction unlocks subsequent phone reading; it does not mark a desktop coding lesson complete. Written reflections are saved for comparison with a reference explanation, not automatically scored. Recent history keeps 200 attempts; daily summaries preserve streaks and goals independently of that limit.
+Phone predictions earn practice credit separately from verified Python exercises. Completing a phone prediction unlocks subsequent phone reading; it does not mark a desktop coding lesson complete. Written reflections are saved for comparison with a reference explanation, not automatically scored. Recent history keeps 200 attempts; daily summaries preserve streaks and goals independently of that limit.
 
-On Android, open the **Code** step after a prediction to write Python. Drafts stay on your phone, including offline. **Run code** and **Check my program** use the Python sandbox on your paired laptop over Wi-Fi. Passing a check updates both the website and the Android app. Bean's ChatGPT connection on mobile is planned.
+On Android, open the **Code** step after a prediction to write Python. Drafts stay on your phone, including offline. **Run code** and **Check my program** use the Python sandbox on your paired laptop over Wi-Fi. Passing a check updates both the website and the Android app. The visual player works offline; paired phones can request AI-generated visual steps through the laptop’s connected ChatGPT account.
 
 To pair, put the laptop and Android phone on the same Wi-Fi. Open **Settings → Progress sync → Show pairing code** on the website, then **Settings → Sync with laptop → Scan pairing code** in the installed Android app. You can also paste the pairing code. If Windows Firewall prompts, allow Tinkerbean on the private network. Tinkerbean must be running on your laptop for sync to work. The phone checks for updates while open and has a **Sync now** button.
 

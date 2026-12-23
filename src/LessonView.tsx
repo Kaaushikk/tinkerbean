@@ -2,6 +2,7 @@ import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, Check, ChevronRight, Lightbulb, Play, Send, Sparkles, Terminal, X} from 'lucide-react';
 import {api, tz} from './api';
 import {Bean} from './Bean';
+import VisualWalkthrough from './VisualWalkthrough';
 import ActivityExercise from './ActivityExercise';
 import type {Auth, Lesson, Result} from './types';
 
@@ -33,7 +34,7 @@ export default function LessonView({lesson, auth, onClose, onComplete, onNext, o
   const resultPanel = useRef<HTMLDivElement>(null);
   useEffect(() => { resultPanel.current?.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }, [result]);
   useEffect(() => { localStorage.setItem('tinkerbean.draft.' + lesson.id, code); }, [code, lesson.id]);
-  useEffect(() => { if (stage === 'code' && lesson.kind === 'code') api<{ready: boolean; message: string}>('/runtime').then(setRuntime).catch(() => {}); }, [stage, lesson.kind]);
+  useEffect(() => { if (stage === 'code' && lesson.kind === 'code') api<{ready: boolean; message: string}>('/runtime?lesson_id=' + encodeURIComponent(lesson.id)).then(setRuntime).catch(() => {}); }, [stage, lesson.kind]);
   useEffect(() => {
     if (tutorOpen && auth.connected) api<{models: {id: string; name: string}[]}>('/auth/models').then(r => {
       setModels(r.models); setModel(r.models[0]?.id || '');
@@ -70,7 +71,7 @@ export default function LessonView({lesson, auth, onClose, onComplete, onNext, o
     setBusy(true); setError(''); setResult(null);
     try {
       const value = await api<Result>(submit ? '/lessons/' + lesson.id + '/submit' : '/run', {
-        code, stdin, prediction: choice, assisted: hint > 0 || messages.length > 0, tz,
+        code, stdin, lesson_id: lesson.id, prediction: choice, assisted: hint > 0 || messages.length > 0, tz,
       });
       setResult(value);
       if (value.passed) await onComplete();
@@ -111,7 +112,7 @@ export default function LessonView({lesson, auth, onClose, onComplete, onNext, o
     <div className="lesson-main"><header className="lesson-top"><button className="icon-button" onClick={onClose} aria-label="Close lesson"><X size={21}/></button>
       <div className="lesson-steps">{['learn', 'predict', 'code'].map((s, i) => <span key={s} className={s === stage ? 'active' : ''}><b>{i + 1}</b>{['Learn', 'Predict', lesson.kind === 'code' ? 'Make' : 'Try'][i]}</span>)}</div>
       <span className="xp-pill"><Sparkles size={14}/>{lesson.xp} XP</span></header>
-      <div className="lesson-body"><div className="eyebrow">{lesson.chapter_name.toUpperCase()} · {lesson.concept}</div><h1 id="lesson-title">{lesson.title}</h1><p className="lesson-subtitle">{lesson.subtitle}</p>
+      <div className="lesson-body"><div className="eyebrow">{lesson.chapter_name.toUpperCase()} · {lesson.concept}</div><h1 id="lesson-title">{lesson.title}</h1><p className="lesson-subtitle">{lesson.subtitle}</p><VisualWalkthrough lesson={lesson} onAsk={async question => (await api<{frames: string[]}>('/visual-tutor', {lesson_id: lesson.id, question})).frames}/>
       {stage === 'learn' && <div className="learn-stage"><p className="explanation">{lesson.explanation}</p><div className={'code-example ' + (lesson.kind === 'activity' ? 'concept-example' : '')}><div><span className="code-dot"/> A little example <span>{lesson.kind === 'code' ? 'Python' : 'Connect the ideas'}</span></div><pre>{lesson.example}</pre></div>
         <div className="bean-note"><Bean pose="read"/><p>Take your time. Read it once, then imagine what the computer will do.</p></div>
         <button className="button primary" onClick={() => setStage('predict')}>Let’s try a prediction <ArrowRight size={17}/></button></div>}
@@ -132,7 +133,7 @@ export default function LessonView({lesson, auth, onClose, onComplete, onNext, o
           <pre>{result.stdout || '(no output yet)'}</pre>{result.stderr && <pre className="error-output">{result.stderr}</pre>}
           {result.feedback && <p>{result.feedback}</p>}{result.checks?.map(check => <details key={check.name}><summary><span className={check.passed ? 'check-pass' : 'check-fail'}>{check.passed ? '✓' : '○'}</span>{check.name}</summary><div className="check-detail">{check.input && <p>Input: <code>{check.input.trim()}</code></p>}<p>Expected: <code>{check.expected}</code></p><p>Your output: <code>{check.actual || '(empty)'}</code></p></div></details>)}</div>}
         <div className="lesson-actions"><button className="button subtle" onClick={() => setStage('predict')}><ArrowLeft size={16}/> Back</button>
-          {result?.passed ? <button className="button primary" onClick={onNext}>{lesson.id === 'garden' ? 'Back to my garden' : 'Keep growing'}<ArrowRight size={16}/></button> : <button className="button primary" disabled={busy || !code.trim()} onClick={() => execute(true)}>{busy ? 'Checking your program…' : 'Check my program'}<Check size={17}/></button>}</div>
+          {result?.passed ? <button className="button primary" onClick={onNext}>{'Keep growing'}<ArrowRight size={16}/></button> : <button className="button primary" disabled={busy || !code.trim()} onClick={() => execute(true)}>{busy ? 'Checking your program…' : 'Check my program'}<Check size={17}/></button>}</div>
       </div>}
       {error && <div className="notice error" role="alert">{error}</div>}
       </div><footer className="lesson-footer"><span>No rush. No hearts. Every attempt is welcome.</span><button className="text-button" onClick={() => setTutorOpen(!tutorOpen)}><Sparkles size={15}/> Ask Bean <ChevronRight size={15}/></button></footer></div>

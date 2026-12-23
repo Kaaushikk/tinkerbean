@@ -15,6 +15,7 @@ const PREFIX = 'tinkerbean-sync:v1:';
 const plugin = registerPlugin<{
   scan(): Promise<{code?: string}>;
   exchange(value: Pairing & {payload: string}): Promise<{payload: string}>;
+  visual(value: Pairing & {payload: string}): Promise<{payload: string}>;
   exercise(value: Pairing & {payload: string}): Promise<{payload: string}>;
 }>('PocketSync');
 export const nativeSync = Capacitor.getPlatform() === 'android';
@@ -105,6 +106,7 @@ export function usePocketSync(read: () => PocketProgress | null, commit: (value:
     const connection = pairing.current;
     if (!connection) throw new Error('Pair your laptop in Settings to run Python.');
     if (runningCode.current) throw new Error('Wait for your current program to finish.');
+    await exchange();
     runningCode.current = true;
     let result: PocketCodeResult;
     try {
@@ -124,5 +126,13 @@ export function usePocketSync(read: () => PocketProgress | null, commit: (value:
     if (result.passed) void exchange();
     return result;
   }
-  return {paired, ready, busy, status, error, connect, scan, forget, runCode, syncNow: () => exchange()};
+  async function visualQuestion(lessonId: string, question: string): Promise<string[]> {
+    if (!pairing.current) throw new Error('Pair your laptop and connect ChatGPT in its Settings.');
+    await exchange();
+    const {payload} = await plugin.visual({...pairing.current, payload: JSON.stringify({lesson_id: lessonId, question})});
+    const value = JSON.parse(payload);
+    if (!Array.isArray(value.frames) || value.frames.some((f: unknown) => typeof f !== 'string')) throw new Error('Could not read the visual steps.');
+    return value.frames;
+  }
+  return {paired, ready, busy, status, error, connect, scan, forget, runCode, visualQuestion, syncNow: () => exchange()};
 }

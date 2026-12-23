@@ -5,6 +5,8 @@ test('a beginner can read a lesson, correct a prediction, write Python, and save
   await expect(page.getByRole('heading', {name: 'Small steps. Real skills.'})).toBeVisible();
   await page.getByRole('button', {name: 'Plant my first seed'}).click();
   await expect(page.getByRole('dialog').getByRole('heading', {name: 'A little hello'})).toBeVisible();
+  await page.getByRole('button', {name: 'Next visual step'}).click();
+  await expect(page.locator('.visual-frame')).toContainText('Step 2');
   await page.getByRole('button', {name: 'Let’s try a prediction'}).click();
   await page.getByRole('button', {name: 'B print("Hello, garden!")'}).click();
   await page.getByRole('button', {name: 'Check my prediction'}).click();
@@ -22,6 +24,8 @@ test('a beginner can read a lesson, correct a prediction, write Python, and save
     await page.getByRole('button', {name: 'Check my program'}).click();
     await expect(page.locator('.console-title')).toContainText('You did it!', {timeout: 20000});
     await expect(page.getByRole('dialog').getByText('+25 XP', {exact: true})).toBeVisible();
+    await page.getByRole('button', {name: 'Keep growing'}).click();
+    await expect(page.getByRole('dialog').getByRole('heading', {name: 'Meet your computer'})).toBeVisible();
     await page.getByRole('button', {name: 'Close lesson', exact: true}).click();
     await page.reload();
     await expect(page.getByRole('heading', {name: 'Meet your computer', exact: true})).toBeVisible();
@@ -46,10 +50,9 @@ test('settings explain subscription use, exports contain no credentials, and fut
   await page.goto('/');
   await page.getByRole('button', {name: 'Study paths', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'Find your way.'})).toBeVisible();
-  await expect(page.getByText('Planned', {exact: true})).toHaveCount(3);
-  await page.getByRole('button', {name: 'AI / ML specialization', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'Your foundation checklist'})).toBeVisible();
-  await expect(page.getByText('Preparation chapter planned', {exact: true})).toHaveCount(2);
+  await page.getByRole('button', {name: 'AI / ML & Data', exact: true}).click();
+  await expect(page.getByRole('heading', {name: 'Data and Maths for ML'})).toBeVisible();
+  await expect(page.getByRole('button', {name: /Lists of numbers/})).toBeDisabled();
   await page.getByRole('button', {name: 'Settings', exact: true}).click();
   await expect(page.getByRole('button', {name: 'Continue with ChatGPT'})).toBeVisible();
   await expect(page.getByText('Uses your shared Codex / ChatGPT Work allowance.', {exact: false})).toBeVisible();

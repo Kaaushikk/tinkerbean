@@ -80,7 +80,7 @@ export default function PocketCodeEditor({lesson, code, stdin, paired, verified,
     </div>}
     <div className="p-actions">
       <button className="p-text-button" disabled={!!busy} onClick={onBack}><ArrowLeft size={17}/> Back</button>
-      {(verified || result?.passed) && <button className="p-button primary" disabled={!!busy} onClick={onNext}>Keep growing <ArrowRight size={17}/></button>}
+      {(verified || result?.passed) && <button className="p-button primary" disabled={!!busy} onClick={onNext}>Keep growing <ArrowRight size={17}/></button>}{!paired && !verified && <button className="p-button secondary" onClick={onNext}>Continue offline practice <ArrowRight size={17}/></button>}
     </div>
   </section>;
 }

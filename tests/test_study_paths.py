@@ -17,14 +17,14 @@ def finish(id):
         session.commit()
 
 
-def test_three_paths_have_distinct_starters_and_ai_is_a_separate_specialization(client):
+def test_all_paths_have_playable_chapters_and_keep_answers_private(client):
     state = client.get('/api/state').json()
     plan = state['study_plan']
-    assert [p['id'] for p in plan['paths']] == ['coding', 'systems', 'design']
-    assert [p['total'] for p in plan['paths']] == [10, 2, 2]
-    assert len(state['lessons']) == 14
-    assert plan['specialization']['status'] == 'planned'
-    assert plan['paths'][0]['chapters'][1]['status'] == 'planned'
+    assert [p['id'] for p in plan['paths']] == ['coding', 'systems', 'design', 'ai']
+    assert sum(p['total'] for p in plan['paths']) == len(LESSONS) == len(state['lessons'])
+    assert all(ch['total'] > 0 for p in plan['paths'] for ch in p['chapters'])
+    assert plan['specialization']['status'] == 'available'
+    assert plan['paths'][0]['chapters'][1]['status'] == 'needs-foundation'
     assert plan['paths'][2]['chapters'][0]['status'] == 'needs-foundation'
     for lesson in state['lessons']:
         if lesson['kind'] == 'activity':
@@ -111,3 +111,23 @@ def test_additive_migration_preserves_existing_progress_and_attempts(monkeypatch
         assert conn.execute(text('SELECT code, response FROM attempts')).one() == ('original learner code', None)
     assert 'response' in {c['name'] for c in inspect(migration_engine).get_columns('attempts')}
     migration_engine.dispose()
+
+
+def test_entire_catalog_has_a_valid_interleaved_completion_sequence():
+    completed = set()
+    assert len(BY_ID) == len(LESSONS)
+    assert len(LESSONS) >= 140
+    for expected in LESSONS:
+        recommendation = build_plan(completed, set())['today']['next_lesson']
+        assert recommendation == expected['id']
+        assert set(expected['prerequisites']) <= completed
+        assert expected['visual'] and expected['walkthrough']
+        assert 0 <= expected['answer'] < len(expected['options'])
+        if expected['kind'] == 'activity':
+            exercise = expected['activity']
+            assert len(exercise['rows']) == len(exercise['solution']) <= 8
+            assert all(0 <= x < len(exercise['choices']) for x in exercise['solution'])
+        else:
+            assert len(expected['tests']) >= 1
+        completed.add(recommendation)
+    assert build_plan(completed, set())['today']['next_lesson'] is None

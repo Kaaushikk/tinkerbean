@@ -27,10 +27,10 @@ export function activityDone(lesson: MobileLesson, progress: PocketProgress) {
 export function practiced(lesson: MobileLesson, progress: PocketProgress) {
   return lesson.kind === 'code' ? predictionDone(lesson, progress) || Boolean(progress.completed?.[lesson.id]) : activityDone(lesson, progress);
 }
-export function unlocked(lesson: MobileLesson, lessons: MobileLesson[], progress: PocketProgress) {
+export function unlocked(lesson: MobileLesson, lessons: MobileLesson[], progress: PocketProgress, paired = false) {
   return lesson.prerequisites.every(id => {
     const prerequisite = lessons.find(l => l.id === id);
-    return prerequisite && practiced(prerequisite, progress);
+    return prerequisite && (paired && prerequisite.kind === 'code' ? Boolean(progress.completed?.[id]) : practiced(prerequisite, progress));
   });
 }
 export function practiceXP(lessons: MobileLesson[], progress: PocketProgress) {
@@ -79,11 +79,11 @@ export function reviewDue(lesson: MobileLesson, progress: PocketProgress, date =
   return Boolean(practiced(lesson, progress) && at && date.getTime() - Date.parse(at) >= 24 * 60 * 60 * 1000);
 }
 export function nextLesson(lessons: MobileLesson[], progress: PocketProgress, paired = false) {
-  const order = ['hello', 'computer-parts', 'variables', 'program-process', 'design-needs', ...lessons.filter(l => l.path === 'coding').map(l => l.id), 'design-roles'];
-  return order.map(id => lessons.find(l => l.id === id)).find(lesson => {
-    if (!lesson) return false;
-    if (paired && lesson.kind === 'code') {
-      return !progress.completed?.[lesson.id] && lesson.prerequisites.every(id => Boolean(progress.completed?.[id]));
+  // The exported catalog is already in the shared, interleaved study order.
+  return lessons.find(lesson => {
+    if (paired) {
+      const done = lesson.kind === 'code' ? Boolean(progress.completed?.[lesson.id]) : activityDone(lesson, progress);
+      return !done && unlocked(lesson, lessons, progress, true);
     }
     return !practiced(lesson, progress) && unlocked(lesson, lessons, progress);
   });

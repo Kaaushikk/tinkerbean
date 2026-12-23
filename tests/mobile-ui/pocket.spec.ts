@@ -56,10 +56,10 @@ test('offline prediction, native-storage fallback persistence, and backup restor
 test('systems activity, unfinished draft persistence, and design prerequisite gating', async ({page, context}) => {
   await page.goto('/');
   await page.getByRole('button', {name: 'Paths',exact:true}).click();
-  await page.getByRole('button', {name: /0\/2 activities practiced System Design/}).click();
+  await page.getByRole('button', {name: /0\/\d+ lessons explored System Design/}).click();
   await expect(page.getByRole('button', {name: /Start with the need Learn/})).toBeDisabled();
   await page.getByRole('button', {name: 'All paths',exact:true}).click();
-  await page.getByRole('button', {name: /0\/2 activities practiced Computer Systems/}).click();
+  await page.getByRole('button', {name: /0\/\d+ lessons explored Computer Systems/}).click();
   await page.getByRole('button', {name: /Meet your computer Learn/}).click();
   await context.setOffline(true);
   await page.getByRole('button', {name: 'Try a prediction'}).click();

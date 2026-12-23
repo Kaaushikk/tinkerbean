@@ -1,14 +1,16 @@
 import {useState} from 'react';
 import {ArrowLeft, ArrowRight, Check, Lightbulb, X} from 'lucide-react';
 import {Bean} from '../Bean';
+import VisualWalkthrough from '../VisualWalkthrough';
 import {answerActivity, answerPrediction, predictionDone} from './learning';
 import type {MobileLesson, PocketProgress} from './learning';
 import type {Result} from '../types';
 import type {PocketCodeRequest} from './pocketSync';
 import PocketCodeEditor from './PocketCodeEditor';
 
-export default function PocketLesson({lesson, progress, paired, onRun, onCodeDraft, onPair, onSave, onClose, onNext}: {
+export default function PocketLesson({lesson, progress, paired, onRun, onVisualQuestion, onCodeDraft, onPair, onSave, onClose, onNext}: {
   lesson: MobileLesson; progress: PocketProgress; onSave: (value: PocketProgress) => Promise<void>; onClose: () => void; onNext: () => void;
+  onVisualQuestion: (lessonId: string, question: string) => Promise<string[]>;
   paired: boolean; onRun: (request: PocketCodeRequest) => Promise<Result>;
   onCodeDraft: (code: string, stdin: string) => Promise<void>; onPair: () => void;
 }) {
@@ -42,8 +44,8 @@ export default function PocketLesson({lesson, progress, paired, onRun, onCodeDra
     const old = progress.records[lesson.id] || {};
     void onSave({...progress, records: {...progress.records, [lesson.id]: {...old, draft: {...old.draft, answers: newAnswers, reflection: newReflection}}}}).catch(e => setError(e.message));
   }
-  return <div className="pocket-lesson"><header className="pocket-lesson-header"><button className="p-icon" onClick={onClose} aria-label="Close lesson"><X size={22}/></button><div className="p-steps">{['learn', 'predict', 'try'].map((step, i) => <span className={stage === step ? 'active' : ''} key={step}><b>{i + 1}</b>{['Learn', 'Predict', lesson.kind === 'code' ? 'Code' : 'Try'][i]}</span>)}</div><span className="p-offline-dot" title="Available offline"/></header>
-    <main className="p-lesson-main"><span className="p-eyebrow">{lesson.path === 'coding' ? 'CODING · PYTHON' : lesson.path === 'systems' ? 'COMPUTER SYSTEMS' : 'SYSTEM DESIGN'}</span><h1>{lesson.title}</h1><p className="p-subtitle">{lesson.subtitle}</p>
+  return <div className="pocket-lesson"><header className="pocket-lesson-header"><button className="p-icon" onClick={onClose} aria-label="Close lesson"><X size={22}/></button><div className="p-steps">{['learn', 'predict', 'try'].map((step, i) => <span className={stage === step ? 'active' : ''} key={step}><b>{i + 1}</b>{['Learn', 'Predict', lesson.kind === 'code' ? 'Code' : 'Try'][i]}</span>)}</div><span className="p-offline-dot" title="Read and practice offline"/></header>
+    <main className="p-lesson-main"><span className="p-eyebrow">{lesson.path === 'coding' ? 'CODING' : lesson.path === 'systems' ? 'COMPUTER SYSTEMS' : lesson.path === 'ai' ? 'AI / ML & DATA' : 'SYSTEM DESIGN'}</span><h1>{lesson.title}</h1><p className="p-subtitle">{lesson.subtitle}</p><VisualWalkthrough lesson={lesson} onAsk={question => onVisualQuestion(lesson.id, question)}/>
       {stage === 'learn' && <><p className="p-explanation">{lesson.explanation}</p><div className={'p-example ' + (lesson.kind === 'activity' ? 'p-concept-example' : '')}><span>{lesson.kind === 'code' ? 'A little Python example' : 'Connect the ideas'}</span><pre>{lesson.example}</pre></div><div className="p-bean-note"><Bean pose="read"/><p>Take your time. Let’s figure out what this means, one little piece at a time.</p></div><button className="p-button primary full" onClick={() => changeStage('predict')}>Try a prediction <ArrowRight size={18}/></button>{lesson.kind === 'code' && predictionDone(lesson, progress) && <button className="p-button secondary full" onClick={() => changeStage('try')}>Continue to editor</button>}</>}
       {stage === 'predict' && <><div className={'p-example ' + (lesson.kind === 'activity' ? 'p-concept-example' : '')}><span>Follow the example</span><pre>{lesson.example}</pre></div><h2 className="p-question">{lesson.prediction}</h2><div className="p-choices">{lesson.options.map((option, i) => <button className={choice === i ? 'selected' : ''} key={option} onClick={() => { setChoice(i); setPrediction(null); }}><b>{String.fromCharCode(65 + i)}</b><span>{option}</span>{choice === i && <Check size={18}/>}</button>)}</div>{prediction && <div className={'p-feedback ' + (prediction.correct ? 'good' : '')} role="status"><h3>{prediction.correct ? 'A little idea, understood.' : 'Let’s have another look.'}</h3><p>{prediction.correct ? `Nice prediction.${prediction.earned ? ` +${prediction.earned} practice XP.` : ' You’ve practiced this before, so no extra XP this time.'}` : 'Trace the example one line at a time, then try another answer. There’s no limit on retries.'}</p></div>}<div className="p-actions"><button className="p-text-button" onClick={() => changeStage('learn')}><ArrowLeft size={17}/> Read again</button>{prediction?.correct ? <button className="p-button primary" onClick={() => changeStage('try')}>{lesson.kind === 'code' ? 'Write Python' : 'Try the activity'}<ArrowRight size={17}/></button> : <button className="p-button primary" disabled={choice === null || busy} onClick={predict}>{busy ? 'Saving…' : 'Check prediction'}</button>}</div></>}
       {stage === 'try' && (lesson.kind === 'code' ? <PocketCodeEditor

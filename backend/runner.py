@@ -6,29 +6,34 @@ import threading
 import uuid
 
 IMAGE = "python:3.12-alpine"
+SCIENCE_IMAGE = "tinkerbean-science:1"
 LIMIT = 24_000
 MAX_PARALLEL = threading.BoundedSemaphore(2)
 
 
-def runtime_status():
+def runtime_status(science=False):
+    image = SCIENCE_IMAGE if science else IMAGE
     if not shutil.which("docker"):
         return {"ready": False, "message": "Docker is needed to run Python safely. Start Docker Desktop, then reopen Tinkerbean."}
     try:
-        result = subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True, timeout=4)
-        return {"ready": result.returncode == 0, "message": "Python sandbox ready" if result.returncode == 0 else "Start Docker Desktop and run the Tinkerbean launcher to prepare Python."}
+        result = subprocess.run(["docker", "image", "inspect", image], capture_output=True, timeout=4)
+        return {"ready": result.returncode == 0, "message": "Python sandbox ready" if result.returncode == 0 else "Restart Tinkerbean with its launcher to prepare the science packages." if science else "Start Docker Desktop and run the Tinkerbean launcher to prepare Python."}
     except (OSError, subprocess.TimeoutExpired):
         return {"ready": False, "message": "Docker isn’t responding yet. Start Docker Desktop and try again."}
 
 
-def run_python(code: str, stdin: str = ""):
+def run_python(code: str, stdin: str = "", science=False):
     if not MAX_PARALLEL.acquire(blocking=False):
         return {"stdout": "", "stderr": "Two programs are already running. Try again in a moment.", "exit_code": 1, "timed_out": False}
+    image = SCIENCE_IMAGE if science else IMAGE
+    memory = "896m" if science else "128m"
     name = "tinkerbean-run-" + uuid.uuid4().hex
     args = ["docker", "run", "--rm", "-i", "--name", name, "--network", "none",
-            "--memory", "128m", "--memory-swap", "128m", "--cpus", "0.5", "--pids-limit", "32",
+            "--memory", memory, "--memory-swap", memory, "--cpus", "0.5", "--pids-limit", "32",
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only",
             "--tmpfs", "/tmp:rw,noexec,nosuid,size=8m", "--user", "65534:65534",
-            "--pull", "never", IMAGE, "python", "-I", "-S", "-u", "-c", code]
+            "--env", "OPENBLAS_NUM_THREADS=1", "--env", "OMP_NUM_THREADS=1", "--env", "MKL_NUM_THREADS=1",
+            "--pull", "never", image, "python", "-I", *([] if science else ["-S"]), "-u", "-c", code]
     chunks = {"stdout": bytearray(), "stderr": bytearray()}
     overflow = threading.Event()
     process = None
@@ -55,7 +60,7 @@ def run_python(code: str, stdin: str = ""):
             pass
         timed_out = False
         try:
-            process.wait(timeout=8)
+            process.wait(timeout=15 if science else 8)
         except subprocess.TimeoutExpired:
             timed_out = True
             process.kill()
@@ -95,7 +100,7 @@ def grade(item, code):
         return {"passed": False, "checks": [], "feedback": "Practice this lesson’s idea by including " + ", ".join(names.get(x, x) for x in sorted(missing)) + ".", "stdout": "", "stderr": ""}
     checks, last = [], {}
     for index, test in enumerate(item["tests"]):
-        last = run_python(code, test["input"])
+        last = run_python(code, test["input"], science=True) if item.get("runtime") == "science" else run_python(code, test["input"])
         output = last["stdout"].strip()
         if label := test.get("output_label"):
             prefix, equals, value = output.partition("=")

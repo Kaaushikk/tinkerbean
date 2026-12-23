@@ -4,8 +4,9 @@ export type Lesson = {
   example: string; prediction: string; options: string[]; task: string; starter: string;
   hints: string[]; xp: number; minutes: number; completed: boolean; unlocked: boolean;
   assisted: boolean; due: boolean; review_count: number; sample_input: string; expected_output: string;
+  visual: string[]; walkthrough: string[]; runtime?: 'science';
   phone_practiced?: boolean;
-  kind: 'code' | 'activity'; path: 'coding' | 'systems' | 'design'; chapter: string; chapter_name: string; prerequisites: string[];
+  kind: 'code' | 'activity'; path: 'coding' | 'systems' | 'design' | 'ai'; chapter: string; chapter_name: string; prerequisites: string[];
   activity?: {rows: string[]; choices: string[]; reflection: boolean};
 };
 export type Chapter = {id: string; name: string; description: string; topics: string[]; lesson_ids: string[]; completed: number; total: number; status: 'available' | 'planned' | 'needs-foundation'; prerequisites: string[]};

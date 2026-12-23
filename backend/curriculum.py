@@ -146,6 +146,36 @@ LESSONS += [
         "design", "design-foundations", ["design-needs"], True),
 ]
 
+# The catalog order is the single recommendation order for both clients.
+# Preserve all original IDs and prerequisites so existing learning records work.
+from .expanded_curriculum import expanded_lessons
+
+starter_order = ["hello", "computer-parts", "variables", "program-process",
+                 "design-needs", "numbers", "strings", "input", "design-roles",
+                 "choices", "loops", "lists", "functions", "garden"]
+starters = {item["id"]: item for item in LESSONS}
+starter_traces = {
+    "hello": ["Python reads print", "Text inside quotes is Hello, garden!", "Output: Hello, garden!"],
+    "variables": ["plant = sunflower", "Look up plant", "Output: sunflower"],
+    "numbers": ["pots = 3; seeds_per_pot = 2", "Multiply 3 × 2", "Output: 6"],
+    "strings": ["name = Fern", "Join Hello, and Fern", "Output: Hello, Fern"],
+    "input": ["Person types Ada", "input() returns Ada", "name = Ada", "Output: Hi, Ada"],
+    "choices": ["Read the weather", "Compare it with rain", "Choose exactly one branch", "Print that branch’s message"],
+    "loops": ["number = 0 → Grow!", "number = 1 → Grow!", "number = 2 → Grow!", "Range ends; stop"],
+    "lists": ["basket[0] = apple", "basket[1] = pear", "basket[2] = plum", "Read position 1 → pear"],
+    "functions": ["Call greet(Fern)", "Inside greet, name = Fern", "Print Hi, Fern", "Return to caller"],
+    "garden": ["Read plant name", "Read weather", "Compare weather to rain", "Choose matching plant-care message"],
+    "computer-parts": ["Storage holds a saved file", "RAM holds working values", "CPU follows instructions"],
+    "program-process": ["Request app launch", "OS prepares a process", "Memory made available", "CPU executes the instructions"],
+    "design-needs": ["Ask what users need", "Choose the required behavior", "Choose quality requirements", "Identify constraints"],
+    "design-roles": ["Interface collects request", "Backend checks rules", "Database stores the record", "Response returns to interface"],
+}
+for item in starters.values():
+    item["visual"] = starter_traces[item["id"]]
+    item["walkthrough"] = item["hints"]
+
+LESSONS = [starters[id] for id in starter_order] + expanded_lessons(lesson, activity)
+
 BY_ID = {item["id"]: item for item in LESSONS}
 PYTHON_IDS = [item["id"] for item in LESSONS if item["chapter"] == "python"]
 

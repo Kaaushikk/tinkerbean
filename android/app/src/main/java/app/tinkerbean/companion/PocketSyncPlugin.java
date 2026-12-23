@@ -64,6 +64,11 @@ public class PocketSyncPlugin extends Plugin {
         request(call, "/exercise", 60000);
     }
 
+    @PluginMethod
+    public void visual(PluginCall call) {
+        request(call, "/visual-tutor", 120000);
+    }
+
     private void request(PluginCall call, String path, int readTimeout) {
         String host = call.getString("host", "");
         String pin = call.getString("pin", "");
